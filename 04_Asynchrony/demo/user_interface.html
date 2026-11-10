@@ -1,0 +1,24 @@
+< !DOCTYPE html >
+<html lang="en">
+<body>
+
+<p id="counter">0</p>
+
+<script>
+
+const counter = document.getElementById('counter');
+for (let i = 0; i < 1e8; i++) {
+    counter.textContent = i;
+}
+
+// let i = 0;
+// function step() {
+//     counter.textContent = i;
+//     i++;
+//     if (i < 1e8) setTimeout(step, 0);
+// }
+step();
+
+</script>
+</body>
+</html>
