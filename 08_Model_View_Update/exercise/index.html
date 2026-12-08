@@ -1,0 +1,27 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Chat Client</title>
+        <script type="text/javascript" src="chat.js"></script>
+    </head>
+    <body>
+    <div id="app"></div>
+    <script type="text/javascript">
+     var app = Elm.Chat.init({
+         node: document.getElementById('app')
+     });
+
+     var socket = new WebSocket('ws://127.0.0.1:8080');
+
+     socket.addEventListener("message", function(event) {
+         app.ports.messageReceiver.send(event.data);
+     });
+
+     app.ports.sendMessage.subscribe(function(message) {
+         socket.send(message);
+     });
+
+    </script>
+    </body>
+</html>

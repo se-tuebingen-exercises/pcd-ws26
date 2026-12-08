@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ports</title>
+    <script src="ports.js"></script>
+</head>
+<body>
+    <div id="app"></div>
+    <script>
+        var app = Elm.Ports.init({ node: document.getElementById("app") });
+        app.ports.ping.subscribe(function (message) {
+            setTimeout(function () {
+                 app.ports.pong.send(message.toUpperCase());
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
